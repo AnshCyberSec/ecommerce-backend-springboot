@@ -11,6 +11,8 @@ import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.security.access.prepost.PreAuthorize;
+
 
 @RestController
 @RequestMapping("/api/products")
@@ -19,6 +21,7 @@ public class ProductController {
     private final ProductService productService;
 
     @PostMapping("/create")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<ProductResponseDto> createProduct(@RequestBody ProductRequestDto dto){
        ProductResponseDto responseDto =  productService.createProduct(dto);
        return ResponseEntity
@@ -69,6 +72,7 @@ public class ProductController {
 
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<ProductResponseDto> updateProduct(@PathVariable Long id,@RequestBody ProductResponseDto dto){
        ProductResponseDto response =  productService.updateProduct(id,dto);
 
@@ -77,6 +81,7 @@ public class ProductController {
 
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<String> deleteProduct(@PathVariable Long id){
         productService.deleteProduct(id);
 
